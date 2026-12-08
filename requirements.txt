@@ -1,0 +1,28 @@
+# Web API & Server
+fastapi>=0.165.1
+uvicorn[standard]>=0.55.0
+python-multipart
+pydantic
+pydantic-settings>=2.0
+python-dotenv
+
+# Audio Enhancement & Signal Processing
+librosa>=1.0.1
+soundfile
+numpy
+scipy
+
+# Speech Transcription & Speaker Diarization
+faster-whisper
+pyannote.audio
+
+# LLM, Embeddings & Retrieval
+google-genai
+chromadb
+rank-bm25
+pymupdf
+python-docx
+reportlab
+
+# Database / Storage (if used in backend)
+supabase
