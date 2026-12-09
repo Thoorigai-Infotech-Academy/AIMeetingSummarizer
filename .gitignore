@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .env
 .env.*
 !.env.example
@@ -8,3 +9,21 @@ __pycache__/
 .pytest_cache/
 temp_audio/
 *.log
+=======
+git clone https://github.com/Thoorigai-Infotech-Academy/AIMeetingSummarizer.git
+cd AIMeetingSummarizer
+git switch -c backend-audio_enhancement-and-speech-to-txt
+git clone https://github.com/Thoorigai-Infotech-Academy/AIMeetingSummarizer.git
+cd AIMeetingSummarizer
+git switch -c backend-audio_enhancement-and-speech-to-txt
+git clone https://github.com/Thoorigai-Infotech-Academy/AIMeetingSummarizer.git
+cd AIMeetingSummarizer
+git switch -c backend-audio_enhancement-and-speech-to-txt
+.venv/
+__pycache__/
+.pyc
+.env
+.mp4
+.wav
+.mp3
+>>>>>>> ffb422d (Initial commit)
