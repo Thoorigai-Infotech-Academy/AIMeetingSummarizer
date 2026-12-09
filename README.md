@@ -24,3 +24,9 @@ React, Python FastAPI, Whisper (speech-to-text), a speaker diarization service, 
 ## Setup
 
 Setup steps and screenshots will be added here by the team.
+
+## React frontend
+
+The frontend is built with React and Vite. Install dependencies with `npm install`,
+copy `.env.example` to `.env`, configure the API and WebSocket URLs, then run
+`npm run dev`. Use `npm run build` to create a production build.
