@@ -11,3 +11,6 @@ __pycache__/
 temp_audio/
 generated_reports/
 *.log
+.mp4
+.wav
+.mp3
