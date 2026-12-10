@@ -4,7 +4,6 @@ import AudioUploader from "@/components/recording/AudioUploader";
 import GlassCard from "@/components/common/GlassCard";
 import Badge from "@/components/common/Badge";
 import { audioEnhancementService } from "@/services/audioEnhancementService";
-import { resolveBackendUrl } from "@/services/apiClient";
 import { useToast } from "@/context/ToastContext";
 
 export default function AudioEnhancementPage() {
@@ -29,7 +28,7 @@ export default function AudioEnhancementPage() {
       setResult({
         beforeName: file.name,
         beforeSizeKb: Math.round(file.size / 1024),
-        afterUrl: resolveBackendUrl(res?.enhanced_audio_url || res?.download_url || null),
+        afterUrl: res?.enhanced_audio_url || res?.download_url || null,
         afterSampleRate: res?.sample_rate || sampleRate,
         statusMessage: res?.status || "Noise reduced and RMS normalized",
       });

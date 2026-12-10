@@ -1,32 +1,32 @@
-# MeetMind AI — Full-Stack AI Meeting Summarizer
+# AI Meeting Summarizer
 
-Multilingual meeting recording, audio enhancement, Faster-Whisper transcription, PyAnnote speaker diarization, Gemini AI summarization, action-item tracking, bilingual Tamil/English translation, meeting chatbot, analytics, and PDF/DOCX/TXT report generation.
+Turns meeting recordings into a transcript with speaker labels, a summary, decisions and action items, and a downloadable PDF report.
 
-## Architecture
+Thoorigai Infotech Academy internship project (10 days).
 
-- **Frontend (`src/`, `index.html`, `vite.config.js`)**: React 18 + Vite + Framer Motion + Recharts + Axios
-- **Backend (`app/`)**: Python FastAPI + Faster-Whisper + Librosa/Noisereduce + PyAnnote Audio + Google GenAI SDK + ReportLab + python-docx + Persistent Local JSON / Supabase
+## Stack
 
-## Quick Start
+React, Python FastAPI, Whisper (speech-to-text), a speaker diarization service, Gemini API, Supabase, ReportLab (PDF).
 
-### 1. Environment Setup
-```bash
-cp .env.example .env
-# Add your GEMINI_API_KEY in .env (and optionally HF_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
-```
+## Team
 
-### 2. Run Backend (FastAPI)
-```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate | Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
-python start_dev.py
-```
-Backend runs at `http://localhost:8000` (Swagger UI at `http://localhost:8000/docs`).
+- Vignesh Waran: frontend
+- HariharaSuthan: backend API, database, Gemini summary
+- Lingam Moorthi: PDF reports
+- Parthiban: audio, Whisper, diarization
 
-### 3. Run Frontend (React + Vite)
-```bash
-npm install
-npm run dev
-```
-Frontend runs at `http://localhost:5173` and connects directly to `http://localhost:8000/api/v1` and `ws://localhost:8000/ws`.
+## How we work
+
+- Tasks are on the project board (Project 5 in the Thoorigai-Infotech-Academy organisation).
+- Work on a branch, open a pull request with "Closes #issue", and ask your lead to review.
+- Never push API keys, .env files, real recordings or private data.
+
+## Setup
+
+Setup steps and screenshots will be added here by the team.
+
+## React frontend
+
+The frontend is built with React and Vite. Install dependencies with `npm install`,
+copy `.env.example` to `.env`, configure the API and WebSocket URLs, then run
+`npm run dev`. Use `npm run build` to create a production build.

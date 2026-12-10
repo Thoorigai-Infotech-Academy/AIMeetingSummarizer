@@ -7,7 +7,6 @@ import LoadingSpinner from "@/components/common/LoadingSpinner";
 import ErrorBanner from "@/components/common/ErrorBanner";
 import TranscriptStream from "@/components/transcription/TranscriptStream";
 import { meetingsService } from "@/services/meetingsService";
-import { resolveBackendUrl } from "@/services/apiClient";
 import { formatDate, formatDuration } from "@/utils/formatters";
 
 export default function MeetingDetailsPage() {
@@ -80,7 +79,7 @@ export default function MeetingDetailsPage() {
       {meeting?.audio_url ? (
         <GlassCard>
           <h2 style={{ margin: "0 0 0.5rem", fontSize: "1rem" }}>Session Audio</h2>
-          <audio controls src={resolveBackendUrl(meeting.audio_url)} style={{ width: "100%" }} />
+          <audio controls src={meeting.audio_url} style={{ width: "100%" }} />
         </GlassCard>
       ) : null}
 

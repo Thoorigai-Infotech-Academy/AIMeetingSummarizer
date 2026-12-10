@@ -1,7 +1,7 @@
-from fastapi import FastAPI, Query, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import _handle_live_transcribe_ws, router
+from app.api.routes import router
 from app.config import settings
 
 app = FastAPI(
@@ -22,7 +22,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# API v1 routes
+# Existing API routes
 app.include_router(router, prefix="/api/v1")
 
 
@@ -45,17 +45,6 @@ async def echo(data: dict):
         "text": data.get("text", ""),
         "language": data.get("language", "en"),
     }
-
-
-# WebSocket endpoint matching frontend VITE_WS_BASE_URL + /transcription/stream
-@app.websocket("/ws/transcription/stream")
-async def websocket_transcription_stream(
-    websocket: WebSocket,
-    lang: str = Query(default="auto"),
-    language: str = Query(default="auto"),
-):
-    selected_lang = lang if lang != "auto" else language
-    await _handle_live_transcribe_ws(websocket, language=selected_lang)
 
 
 # WebSocket test endpoint

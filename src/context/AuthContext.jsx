@@ -81,22 +81,8 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
-  const loginWithProvider = async (provider) => {
-    if (!isSupabaseConfigured || !supabase) {
-      throw new Error("Supabase is not configured. Check your .env file.");
-    }
-    const { data, error } = await supabase.auth.signInWithOAuth({
-      provider,
-      options: {
-        redirectTo: `${window.location.origin}/dashboard`,
-      },
-    });
-    if (error) throw error;
-    return data;
-  };
-
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, setUser, loginWithProvider }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, setUser }}>
       {children}
     </AuthContext.Provider>
   );

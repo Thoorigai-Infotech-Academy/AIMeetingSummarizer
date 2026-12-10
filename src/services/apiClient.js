@@ -3,19 +3,9 @@ import axios from "axios";
 const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
 const API_BASE_URL = rawBaseUrl.replace(/\/+$/, "");
 
-export function getBackendOrigin() {
-  return API_BASE_URL.replace(/\/api\/v1$/, "");
-}
-
-export function resolveBackendUrl(url) {
-  if (!url) return null;
-  if (/^https?:\/\//i.test(url)) return url;
-  return `${getBackendOrigin()}${url.startsWith("/") ? "" : "/"}${url}`;
-}
-
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 300000,
+  timeout: 30000,
   headers: {
     "Content-Type": "application/json",
   },

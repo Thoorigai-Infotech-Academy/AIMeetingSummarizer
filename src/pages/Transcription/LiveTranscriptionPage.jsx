@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { Check, Copy, Download, Mic, MicOff, Radio, Search, Square } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, Download, Radio, Search, Square } from "lucide-react";
 import GlassCard from "@/components/common/GlassCard";
 import MagneticButton from "@/components/common/MagneticButton";
 import Badge from "@/components/common/Badge";
@@ -10,94 +10,19 @@ import { downloadTextFile } from "@/utils/formatters";
 import { useToast } from "@/context/ToastContext";
 
 export default function LiveTranscriptionPage() {
-  const { connectionState, messages, lastError, connect, disconnect, sendPayload, clearMessages } =
+  const { connectionState, messages, lastError, connect, disconnect, clearMessages } =
     useWebSocket("/transcription/stream");
   const { addToast } = useToast();
 
   const [language, setLanguage] = useState("auto");
   const [searchTerm, setSearchTerm] = useState("");
   const [copied, setCopied] = useState(false);
-  const [micStreaming, setMicStreaming] = useState(false);
-
-  const mediaStreamRef = useRef(null);
-  const chunkTimerRef = useRef(null);
-
-  const stopMicCapture = () => {
-    if (chunkTimerRef.current) {
-      clearInterval(chunkTimerRef.current);
-      chunkTimerRef.current = null;
-    }
-    if (mediaStreamRef.current) {
-      mediaStreamRef.current.getTracks().forEach((t) => t.stop());
-      mediaStreamRef.current = null;
-    }
-    setMicStreaming(false);
-  };
-
-  useEffect(() => {
-    return () => stopMicCapture();
-  }, []);
-
-  const startMicChunkLoop = async () => {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      addToast("Microphone API unavailable in this browser.", "error");
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      mediaStreamRef.current = stream;
-      setMicStreaming(true);
-
-      const recordSingleChunk = () => {
-        if (!mediaStreamRef.current) return;
-        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
-          ? "audio/webm;codecs=opus"
-          : MediaRecorder.isTypeSupported("audio/webm")
-            ? "audio/webm"
-            : "";
-        const rec = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
-        const parts = [];
-        rec.ondataavailable = (ev) => {
-          if (ev.data && ev.data.size > 0) parts.push(ev.data);
-        };
-        rec.onstop = () => {
-          if (parts.length > 0) {
-            const blob = new Blob(parts, { type: rec.mimeType || "audio/webm" });
-            sendPayload(blob);
-          }
-        };
-        rec.start();
-        setTimeout(() => {
-          if (rec.state !== "inactive") rec.stop();
-        }, 3500);
-      };
-
-      recordSingleChunk();
-      chunkTimerRef.current = setInterval(recordSingleChunk, 3700);
-    } catch (err) {
-      addToast(`Microphone error: ${err.message}`, "error");
-    }
-  };
 
   const handleToggleStream = () => {
     if (connectionState === "connected" || connectionState === "connecting") {
-      stopMicCapture();
       disconnect();
     } else {
       connect(`?lang=${encodeURIComponent(language)}`);
-    }
-  };
-
-  const handleToggleMic = async () => {
-    if (micStreaming) {
-      stopMicCapture();
-      addToast("Microphone streaming paused", "info");
-    } else {
-      if (connectionState !== "connected") {
-        connect(`?lang=${encodeURIComponent(language)}`);
-      }
-      await startMicChunkLoop();
-      addToast("Streaming live microphone audio to Faster-Whisper...", "success");
     }
   };
 
@@ -123,11 +48,9 @@ export default function LiveTranscriptionPage() {
     addToast("Transcript downloaded", "success");
   };
 
-  const visibleSegments = messages
-    .filter((m) => Boolean(m.text))
-    .filter((m) =>
-      !searchTerm.trim() ? true : (m.text || "").toLowerCase().includes(searchTerm.trim().toLowerCase())
-    );
+  const visibleSegments = messages.filter((m) =>
+    !searchTerm.trim() ? true : (m.text || "").toLowerCase().includes(searchTerm.trim().toLowerCase())
+  );
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
@@ -139,12 +62,9 @@ export default function LiveTranscriptionPage() {
           </p>
         </div>
 
-        <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-          {micStreaming ? <Badge tone="warning">Mic Live</Badge> : null}
-          <Badge tone={connectionState === "connected" ? "success" : connectionState === "error" ? "danger" : "info"}>
-            {connectionState}
-          </Badge>
-        </div>
+        <Badge tone={connectionState === "connected" ? "success" : connectionState === "error" ? "danger" : "info"}>
+          {connectionState}
+        </Badge>
       </div>
 
       {lastError ? <ErrorBanner title="WebSocket Stream Error" message={lastError} /> : null}
@@ -170,14 +90,6 @@ export default function LiveTranscriptionPage() {
           >
             {connectionState === "connected" ? <Square size={15} /> : <Radio size={15} />}
             <span>{connectionState === "connected" ? "Disconnect Stream" : "Connect WebSocket"}</span>
-          </MagneticButton>
-
-          <MagneticButton
-            variant={micStreaming ? "ghost" : "primary"}
-            onClick={handleToggleMic}
-          >
-            {micStreaming ? <MicOff size={15} /> : <Mic size={15} />}
-            <span>{micStreaming ? "Stop Mic Stream" : "Stream Mic Audio"}</span>
           </MagneticButton>
         </div>
 

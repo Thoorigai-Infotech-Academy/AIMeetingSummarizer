@@ -60,7 +60,7 @@ export function useWebSocket(endpointPath = "/transcription/stream") {
     if (!wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) {
       return false;
     }
-    wsRef.current.send(typeof payload === "string" || payload instanceof Blob || payload instanceof ArrayBuffer ? payload : JSON.stringify(payload));
+    wsRef.current.send(typeof payload === "string" ? payload : JSON.stringify(payload));
     return true;
   }, []);
 
